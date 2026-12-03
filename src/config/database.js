@@ -13,7 +13,8 @@ const sequelize = new Sequelize(database, username, password, {
   host: hostname,
   port,
   dialect,
-  dialectModule: pg
+  dialectModule: pg,
+  define: { freezeTableName: true }
 });
 
 export default sequelize;

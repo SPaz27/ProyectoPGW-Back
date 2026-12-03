@@ -1,5 +1,6 @@
 // .\index.js
 import app from './app.js'
+import './src/models/relaciones.js'
 import sequelize from './src/config/database.js';
 
 async function main() {
@@ -19,6 +20,7 @@ async function main() {
         console.log('Aplicación ejecutándose en el puerto ' + PORT);
       })
   } catch (error) {
+
     console.log(error)
   }
 }
