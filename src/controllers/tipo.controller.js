@@ -1,4 +1,4 @@
-// .\src\controllers\tipo.controller.js
+// src/controllers/tipo.controller.js
 import repository from '../repositories/RepositoryTipo.js'
 
 const findAll = async (req, resp, next) => {

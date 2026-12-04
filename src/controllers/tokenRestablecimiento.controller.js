@@ -1,4 +1,4 @@
-// .\src\controllers\tokenRestablecimiento.controller.js
+// src/controllers/tokenRestablecimiento.controller.js
 import repository from '../repositories/RepositoryTokenRestablecimiento.js'
 import usuarioRepository from '../repositories/RepositoryUsuario.js'
 

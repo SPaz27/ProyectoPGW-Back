@@ -1,4 +1,4 @@
-// .\src\controllers\membresia.controller.js
+// src/controllers/membresia.controller.js
 import repository from '../repositories/RepositoryMembresia.js'
 import clubRepository from '../repositories/RepositoryClub.js'
 import rolInternoRepository from '../repositories/RepositoryRolInterno.js'

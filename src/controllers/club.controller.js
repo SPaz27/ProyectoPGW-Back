@@ -1,4 +1,4 @@
-// .\src\controllers\club.controller.js
+// src/controllers/club.controller.js
 import repository from '../repositories/RepositoryClub.js'
 import historialRepository from '../repositories/RepositoryHistorialCambiosClub.js'
 import actividadRepository from '../repositories/RepositoryActividad.js'

@@ -1,4 +1,4 @@
-// .\src\controllers\inscripcionActividad.controller.js
+// src/controllers/inscripcionActividad.controller.js
 import repository from '../repositories/RepositoryInscripcionActividad.js'
 import actividadRepository from '../repositories/RepositoryActividad.js'
 import membresiaRepository from '../repositories/RepositoryMembresia.js'

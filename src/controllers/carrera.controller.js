@@ -1,4 +1,4 @@
-// .\src\controllers\carrera.controller.js
+// src/controllers/carrera.controller.js
 import repository from '../repositories/RepositoryCarrera.js'
 
 const findAll = async (req, resp, next) => {

@@ -1,4 +1,4 @@
-// .\src\controllers\anuncio.controller.js
+// src/controllers/anuncio.controller.js
 import repository from '../repositories/RepositoryAnuncio.js'
 
 const MAX_TITULO = 120;

@@ -1,4 +1,4 @@
-// .\src\controllers\prioridad.controller.js
+// src/controllers/prioridad.controller.js
 import repository from '../repositories/RepositoryPrioridad.js'
 
 const findAll = async (req, resp, next) => {

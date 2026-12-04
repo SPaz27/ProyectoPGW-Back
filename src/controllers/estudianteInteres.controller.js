@@ -1,4 +1,4 @@
-// .\src\controllers\estudianteInteres.controller.js
+// src/controllers/estudianteInteres.controller.js
 import repository from '../repositories/RepositoryEstudianteInteres.js'
 
 const findAll = async (req, resp, next) => {

@@ -1,4 +1,4 @@
-// .\src\controllers\estado.controller.js
+// src/controllers/estado.controller.js
 import repository from '../repositories/RepositoryEstado.js'
 
 const findAll = async (req, resp, next) => {

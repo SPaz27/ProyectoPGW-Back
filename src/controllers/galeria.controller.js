@@ -1,4 +1,4 @@
-// .\src\controllers\galeria.controller.js
+// src/controllers/galeria.controller.js
 import repository from '../repositories/RepositoryGaleria.js'
 
 const MAX_GALERIA = 12;

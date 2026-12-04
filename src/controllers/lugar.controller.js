@@ -1,4 +1,4 @@
-// .\src\controllers\lugar.controller.js
+// src/controllers/lugar.controller.js
 import repository from '../repositories/RepositoryLugar.js'
 
 const findAll = async (req, resp, next) => {

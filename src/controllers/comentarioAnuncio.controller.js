@@ -1,4 +1,4 @@
-// .\src\controllers\comentarioAnuncio.controller.js
+// src/controllers/comentarioAnuncio.controller.js
 import repository from '../repositories/RepositoryComentarioAnuncio.js'
 
 const MAX_COMENTARIO = 1000;

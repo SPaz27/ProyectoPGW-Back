@@ -1,4 +1,4 @@
-// .\src\controllers\rolInterno.controller.js
+// src/controllers/rolInterno.controller.js
 import repository from '../repositories/RepositoryRolInterno.js'
 
 const validar = ({ nombreM, nombreF, esUnico }) => {

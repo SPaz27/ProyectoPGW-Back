@@ -1,4 +1,4 @@
-// .\src\controllers\interes.controller.js
+// src/controllers/interes.controller.js
 import repository from '../repositories/RepositoryInteres.js'
 
 const findAll = async (req, resp, next) => {

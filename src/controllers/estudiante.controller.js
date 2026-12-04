@@ -1,4 +1,4 @@
-// .\src\controllers\estudiante.controller.js
+// src/controllers/estudiante.controller.js
 import repository from '../repositories/RepositoryEstudiante.js'
 
 const AVISOS = ['avisoCorreoNuevasActividades', 'avisoCorreoAvancesListaEspera', 'avisoCorreoResumenSemanalCartelera'];

@@ -1,4 +1,4 @@
-// .\src\controllers\historialCambiosClub.controller.js
+// src/controllers/historialCambiosClub.controller.js
 import repository from '../repositories/RepositoryHistorialCambiosClub.js'
 
 const MAX_MOTIVO = 500;

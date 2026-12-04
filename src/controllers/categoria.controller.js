@@ -1,4 +1,4 @@
-// .\src\controllers\categoria.controller.js
+// src/controllers/categoria.controller.js
 import repository from '../repositories/RepositoryCategoria.js'
 
 const findAll = async (req, resp, next) => {

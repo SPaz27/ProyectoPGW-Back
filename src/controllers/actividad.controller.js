@@ -1,4 +1,4 @@
-// .\src\controllers\actividad.controller.js
+// src/controllers/actividad.controller.js
 import repository from '../repositories/RepositoryActividad.js'
 import estadoRepository from '../repositories/RepositoryEstado.js'
 

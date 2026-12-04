@@ -1,4 +1,4 @@
-// .\src\controllers\usuario.controller.js
+// src/controllers/usuario.controller.js
 import repository from '../repositories/RepositoryUsuario.js'
 import estudianteRepository from '../repositories/RepositoryEstudiante.js'
 import estudianteInteresRepository from '../repositories/RepositoryEstudianteInteres.js'

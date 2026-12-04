@@ -1,4 +1,4 @@
-// .\src\controllers\pabellon.controller.js
+// src/controllers/pabellon.controller.js
 import repository from '../repositories/RepositoryPabellon.js'
 
 const findAll = async (req, resp, next) => {
