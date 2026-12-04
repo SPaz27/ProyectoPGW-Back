@@ -85,172 +85,200 @@ const cancelarPublicadas = async (clubId, motivo) => {
     await actividadRepository.update({ estadoId: cancelada.id, motivoCancelacion: motivo, fechaCancelacion: hoy() }, a.id);
 }
 
-const findAll = async (req, resp) => {
-  const respuesta = await repository.findAll();
-  return sendResponse(respuesta, "No se encontró.", 404, resp);
+const findAll = async (req, resp, next) => {
+  try {
+    const respuesta = await repository.findAll();
+    return sendResponse(respuesta, "Error al consultar registros.", 500, resp);
+  } catch (error) {
+    return handleError(error, resp, next);
+  }
 }
 
-const findOne = async (req, resp) => {
-  const respuesta = await repository.findOne(req.params.id);
-  return sendResponse(respuesta, "No se encontró.", 404, resp);
+const findOne = async (req, resp, next) => {
+  try {
+    const respuesta = await repository.findOne(req.params.id);
+    return sendResponse(respuesta, "No se encontró.", 404, resp);
+  } catch (error) {
+    return handleError(error, resp, next);
+  }
 }
 
 // Para abrir el perfil público del club
-const findBySlug = async (req, resp) => {
-  const respuesta = await repository.findBySlug(req.params.slug);
-  return sendResponse(respuesta, "No se encontró.", 404, resp);
+const findBySlug = async (req, resp, next) => {
+  try {
+    const respuesta = await repository.findBySlug(req.params.slug);
+    return sendResponse(respuesta, "No se encontró.", 404, resp);
+  } catch (error) {
+    return handleError(error, resp, next);
+  }
 }
 
 // Registrar club (Mis clubes): solo piden nombre y categoría. El resto se completa en Editar perfil.
 // El club nace "En revisión" hasta que el administrador lo apruebe
-const create = async (req, resp) => {
-  const payload = req.body;
-  const nombre = payload.nombre?.trim() ?? '';
+const create = async (req, resp, next) => {
+  try {
+    const payload = req.body ?? {};
+    const nombre = payload.nombre?.trim() ?? '';
 
-  if (!nombre)
-    return sendResponse(null, "El nombre es obligatorio.", 400, resp);
-  if (nombre.length < 3)
-    return sendResponse(null, "El nombre debe tener al menos 3 caracteres.", 400, resp);
-  if (!payload.categoriaId)
-    return sendResponse(null, "Elige una categoría.", 400, resp);
+    if (!nombre)
+      return sendResponse(null, "El nombre es obligatorio.", 400, resp);
+    if (nombre.length < 3)
+      return sendResponse(null, "El nombre debe tener al menos 3 caracteres.", 400, resp);
+    if (!payload.categoriaId)
+      return sendResponse(null, "Elige una categoría.", 400, resp);
 
-  const clubes = await repository.findAll() ?? [];
-  if (nombreRepetido(nombre, clubes))
-    return sendResponse(null, "Ya existe un club con ese nombre.", 400, resp);
+    const clubes = await repository.findAll() ?? [];
+    if (nombreRepetido(nombre, clubes))
+      return sendResponse(null, "Ya existe un club con ese nombre.", 400, resp);
 
-  const respuesta = await repository.create({
-    slug: slugLibre(nombre, clubes),
-    nombre,
-    siglas: sacarSiglas(nombre),
-    estado: 'En revisión',
-    anioFundacion: new Date().getFullYear(),
-    descripcionCorta: '',
-    descripcionLarga: '',
-    mision: '',
-    correo: '',
-    instagram: '',
-    lugarHabitual: '',
-    modalidadIngreso: 'aprobacion',
-    categoriaId: payload.categoriaId
-  });
-  return sendResponse(respuesta, "No se pudo crear.", 400, resp);
+    const respuesta = await repository.create({
+      slug: slugLibre(nombre, clubes),
+      nombre,
+      siglas: sacarSiglas(nombre),
+      estado: 'En revisión',
+      anioFundacion: new Date().getFullYear(),
+      descripcionCorta: '',
+      descripcionLarga: '',
+      mision: '',
+      correo: '',
+      instagram: '',
+      lugarHabitual: '',
+      modalidadIngreso: 'aprobacion',
+      categoriaId: payload.categoriaId
+    });
+    return sendResponse(respuesta, "No se pudo crear.", 400, resp, 201);
+  } catch (error) {
+    return handleError(error, resp, next);
+  }
 }
 
 // Editar perfil del club
-const update = async (req, resp) => {
-  const payload = req.body;
-  const error = validarPerfil(payload);
-  if (error) return sendResponse(null, error, 400, resp);
+const update = async (req, resp, next) => {
+  try {
+    const payload = req.body ?? {};
+    const error = validarPerfil(payload);
+    if (error) return sendResponse(null, error, 400, resp);
 
-  const club = await repository.findOne(req.params.id);
-  if (!club)
-    return sendResponse(null, "No se encontró.", 404, resp);
+    const club = await repository.findOne(req.params.id);
+    if (!club)
+      return sendResponse(null, "No se encontró.", 404, resp);
 
-  if (nombreRepetido(payload.nombre, await repository.findAll() ?? [], club.id))
-    return sendResponse(null, "Ya existe un club con ese nombre.", 400, resp);
+    if (nombreRepetido(payload.nombre, await repository.findAll() ?? [], club.id))
+      return sendResponse(null, "Ya existe un club con ese nombre.", 400, resp);
 
-  const actualizado = await repository.update({
-    nombre: payload.nombre.trim(),
-    categoriaId: payload.categoriaId,
-    anioFundacion: Number(payload.anioFundacion),
-    descripcionCorta: payload.descripcionCorta.trim(),
-    mision: payload.mision.trim(),
-    correo: payload.correo.trim(),
-    instagram: payload.instagram?.trim() || '',
-    lugarHabitual: payload.lugarHabitual.trim(),
-    ...(payload.descripcionLarga !== undefined && { descripcionLarga: payload.descripcionLarga.trim() }),
-    ...(payload.imgPortada !== undefined && { imgPortada: payload.imgPortada }),
-    ...(payload.imgPortadaAlt !== undefined && { imgPortadaAlt: payload.imgPortadaAlt }),
-    ...(payload.imgLogotipo !== undefined && { imgLogotipo: payload.imgLogotipo })
-  }, club.id);
-  if (!actualizado || actualizado[0] === 0)
-    return sendResponse(null, "No se pudo actualizar.", 400, resp);
+    const actualizado = await repository.update({
+      nombre: payload.nombre.trim(),
+      categoriaId: payload.categoriaId,
+      anioFundacion: Number(payload.anioFundacion),
+      descripcionCorta: payload.descripcionCorta.trim(),
+      mision: payload.mision.trim(),
+      correo: payload.correo.trim(),
+      instagram: payload.instagram?.trim() || '',
+      lugarHabitual: payload.lugarHabitual.trim(),
+      ...(payload.descripcionLarga !== undefined && { descripcionLarga: payload.descripcionLarga.trim() }),
+      ...(payload.imgPortada !== undefined && { imgPortada: payload.imgPortada }),
+      ...(payload.imgPortadaAlt !== undefined && { imgPortadaAlt: payload.imgPortadaAlt }),
+      ...(payload.imgLogotipo !== undefined && { imgLogotipo: payload.imgLogotipo })
+    }, club.id);
+    if (!actualizado || actualizado[0] === 0)
+      return sendResponse(null, "No se pudo actualizar.", 400, resp);
 
-  const respuesta = await repository.findOne(club.id);
-  return sendResponse(respuesta, "No se encontró.", 404, resp);
+    const respuesta = await repository.findOne(club.id);
+    return sendResponse(respuesta, "No se encontró.", 404, resp);
+  } catch (error) {
+    return handleError(error, resp, next);
+  }
 }
 
 // Configuración (estado e ingreso). El motivo es obligatorio al pasar a receso o inactivo
-const configurar = async (req, resp) => {
-  const { estado, motivo, modalidadIngreso, aceptarNoMiembrosActividades, pedirMensajePresentacion, detalleIngreso, usuarioId } = req.body;
+const configurar = async (req, resp, next) => {
+  try {
+    const { estado, motivo, modalidadIngreso, aceptarNoMiembrosActividades, pedirMensajePresentacion, detalleIngreso, usuarioId } = req.body ?? {};
 
-  if (!ESTADOS.includes(estado))
-    return sendResponse(null, "El estado debe ser Activo, En receso o Inactivo.", 400, resp);
-  if (!MODALIDADES.includes(modalidadIngreso))
-    return sendResponse(null, "La modalidad de ingreso debe ser 'abierto' o 'aprobacion'.", 400, resp);
-  if (typeof aceptarNoMiembrosActividades !== 'boolean' || typeof pedirMensajePresentacion !== 'boolean')
-    return sendResponse(null, "Indica si acepta no miembros y si pide mensaje (true/false).", 400, resp);
+    if (!ESTADOS.includes(estado))
+      return sendResponse(null, "El estado debe ser Activo, En receso o Inactivo.", 400, resp);
+    if (!MODALIDADES.includes(modalidadIngreso))
+      return sendResponse(null, "La modalidad de ingreso debe ser 'abierto' o 'aprobacion'.", 400, resp);
+    if (typeof aceptarNoMiembrosActividades !== 'boolean' || typeof pedirMensajePresentacion !== 'boolean')
+      return sendResponse(null, "Indica si acepta no miembros y si pide mensaje (true/false).", 400, resp);
 
-  const club = await repository.findOne(req.params.id);
-  if (!club)
-    return sendResponse(null, "No se encontró.", 404, resp);
+    const club = await repository.findOne(req.params.id);
+    if (!club)
+      return sendResponse(null, "No se encontró.", 404, resp);
 
-  if (!ESTADOS.includes(club.estado))
-    return sendResponse(null, `Un club en estado "${club.estado}" no se puede configurar desde aquí.`, 400, resp);
+    if (!ESTADOS.includes(club.estado))
+      return sendResponse(null, `Un club en estado "${club.estado}" no se puede configurar desde aquí.`, 400, resp);
 
-  const cambioEstado = estado !== club.estado;
-  if (cambioEstado && estado !== 'Activo' && !motivo?.trim())
-    return sendResponse(null, "Escribe el motivo del cambio de estado.", 400, resp);
-  if (cambioEstado && !usuarioId)
-    return sendResponse(null, "El usuario que realiza el cambio es obligatorio.", 400, resp);
+    const cambioEstado = estado !== club.estado;
+    if (cambioEstado && estado !== 'Activo' && !motivo?.trim())
+      return sendResponse(null, "Escribe el motivo del cambio de estado.", 400, resp);
+    if (cambioEstado && !usuarioId)
+      return sendResponse(null, "El usuario que realiza el cambio es obligatorio.", 400, resp);
 
-  const actualizado = await repository.update({
-    estado,
-    modalidadIngreso,
-    aceptarNoMiembrosActividades,
-    pedirMensajePresentacion,
-    detalleIngreso: detalleIngreso?.trim() || null
-  }, club.id);
-  if (!actualizado || actualizado[0] === 0)
-    return sendResponse(null, "No se pudo actualizar.", 400, resp);
+    const actualizado = await repository.update({
+      estado,
+      modalidadIngreso,
+      aceptarNoMiembrosActividades,
+      pedirMensajePresentacion,
+      detalleIngreso: detalleIngreso?.trim() || null
+    }, club.id);
+    if (!actualizado || actualizado[0] === 0)
+      return sendResponse(null, "No se pudo actualizar.", 400, resp);
 
-  if (cambioEstado) {
-    if (estado !== 'Activo')
-      await cancelarPublicadas(club.id, `Club en ${estado.toLowerCase()}: ${motivo.trim()}`);
+    if (cambioEstado) {
+      if (estado !== 'Activo')
+        await cancelarPublicadas(club.id, `Club en ${estado.toLowerCase()}: ${motivo.trim()}`);
 
-    // Al pasar a inactivo se rechazan las solicitudes pendientes
-    if (estado === 'Inactivo') {
-      const pendientes = (await membresiaRepository.findAll() ?? [])
-        .filter(m => m.clubId === club.id && m.tipoEstado === 'pendiente');
-      for (const m of pendientes)
-        await membresiaRepository.update({ tipoEstado: 'rechazada' }, m.estudianteId, m.clubId);
+      // Al pasar a inactivo se rechazan las solicitudes pendientes
+      if (estado === 'Inactivo') {
+        const pendientes = (await membresiaRepository.findAll() ?? [])
+          .filter(m => m.clubId === club.id && m.tipoEstado === 'pendiente');
+        for (const m of pendientes)
+          await membresiaRepository.update({ tipoEstado: 'rechazada' }, m.estudianteId, m.clubId);
+      }
+
+      await registrarHistorial(`Cambio de estado a ${estado}`, motivo?.trim() || null, club.id, usuarioId);
     }
 
-    await registrarHistorial(`Cambio de estado a ${estado}`, motivo?.trim() || null, club.id, usuarioId);
+    const respuesta = await repository.findOne(club.id);
+    return sendResponse(respuesta, "No se encontró.", 404, resp);
+  } catch (error) {
+    return handleError(error, resp, next);
   }
-
-  const respuesta = await repository.findOne(club.id);
-  return sendResponse(respuesta, "No se encontró.", 404, resp);
 }
 
 // Administrador: aprobar o rechazar un registro, suspender o reactivar un club.
 // El motivo es obligatorio y queda en el historial
-const cambiarEstado = (accion, estadoNuevo, estadosPermitidos) => async (req, resp) => {
-  const { motivo, usuarioId } = req.body;
+const cambiarEstado = (accion, estadoNuevo, estadosPermitidos) => async (req, resp, next) => {
+  try {
+    const { motivo, usuarioId } = req.body ?? {};
 
-  if (!motivo?.trim() || motivo.trim().length > MAX_MOTIVO)
-    return sendResponse(null, `El motivo es obligatorio (máximo ${MAX_MOTIVO} caracteres).`, 400, resp);
-  if (!usuarioId)
-    return sendResponse(null, "El usuario que realiza el cambio es obligatorio.", 400, resp);
+    if (!motivo?.trim() || motivo.trim().length > MAX_MOTIVO)
+      return sendResponse(null, `El motivo es obligatorio (máximo ${MAX_MOTIVO} caracteres).`, 400, resp);
+    if (!usuarioId)
+      return sendResponse(null, "El usuario que realiza el cambio es obligatorio.", 400, resp);
 
-  const club = await repository.findOne(req.params.id);
-  if (!club)
-    return sendResponse(null, "No se encontró.", 404, resp);
+    const club = await repository.findOne(req.params.id);
+    if (!club)
+      return sendResponse(null, "No se encontró.", 404, resp);
 
-  if (!estadosPermitidos.includes(club.estado))
-    return sendResponse(null, `No se puede aplicar esta acción a un club en estado "${club.estado}".`, 400, resp);
+    if (!estadosPermitidos.includes(club.estado))
+      return sendResponse(null, `No se puede aplicar esta acción a un club en estado "${club.estado}".`, 400, resp);
 
-  const actualizado = await repository.update({ estado: estadoNuevo }, club.id);
-  if (!actualizado || actualizado[0] === 0)
-    return sendResponse(null, "No se pudo actualizar.", 400, resp);
+    const actualizado = await repository.update({ estado: estadoNuevo }, club.id);
+    if (!actualizado || actualizado[0] === 0)
+      return sendResponse(null, "No se pudo actualizar.", 400, resp);
 
-  if (accion === 'suspension')
-    await cancelarPublicadas(club.id, `Club suspendido por Bienestar Estudiantil: ${motivo.trim()}`);
+    if (accion === 'suspension')
+      await cancelarPublicadas(club.id, `Club suspendido por Bienestar Estudiantil: ${motivo.trim()}`);
 
-  await registrarHistorial(accion, motivo.trim(), club.id, usuarioId);
+    await registrarHistorial(accion, motivo.trim(), club.id, usuarioId);
 
-  const respuesta = await repository.findOne(club.id);
-  return sendResponse(respuesta, "No se encontró.", 404, resp);
+    const respuesta = await repository.findOne(club.id);
+    return sendResponse(respuesta, "No se encontró.", 404, resp);
+  } catch (error) {
+    return handleError(error, resp, next);
+  }
 }
 
 const aprobar = cambiarEstado('aprobacion', 'Activo', ['En revisión']);
@@ -258,16 +286,26 @@ const rechazar = cambiarEstado('rechazo', 'Rechazado', ['En revisión']);
 const suspender = cambiarEstado('suspension', 'Suspendido', ESTADOS);
 const reactivar = cambiarEstado('reactivacion', 'Activo', ['Suspendido']);
 
-const remove = async (req, resp) => {
-  const respuesta = await repository.remove(req.params.id);
-  return sendResponse(respuesta, "No se encontró.", 404, resp);
+const remove = async (req, resp, next) => {
+  try {
+    const respuesta = await repository.remove(req.params.id);
+    return sendResponse(respuesta, "No se encontró.", 404, resp);
+  } catch (error) {
+    return handleError(error, resp, next);
+  }
 }
 
-const sendResponse = (respuesta, menssage, errorCode, resp) => {
+const sendResponse = (respuesta, message, errorCode, resp, successCode = 200) => {
   if (!respuesta)
-    return resp.status(errorCode).json({ success: false, menssage })
+    return resp.status(errorCode).json({ success: false, message });
   else
-    return resp.status(200).json(respuesta);
+    return resp.status(successCode).json(respuesta);
+}
+
+const handleError = (error, resp, next) => {
+  if (next) return next(error);
+  console.error(error);
+  return resp.status(500).json({ success: false, message: "Error interno del servidor." });
 }
 
 const controller = { findAll, findOne, findBySlug, create, update, configurar, aprobar, rechazar, suspender, reactivar, remove }
