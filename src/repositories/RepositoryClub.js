@@ -1,5 +1,6 @@
 // src/repositories/RepositoryClub.js
 // H2
+import sequelize from '../config/database.js';
 import { Club, Categoria, Galeria } from '../models/relaciones.js';
 import RepositoryBase from './RepositoryBase.js';
 
@@ -17,10 +18,17 @@ const includeCompleto = [
     }
 ];
 
+const atributosConConteo = {
+    include: [
+        [sequelize.literal(`(SELECT COUNT(*)::int FROM "Membresia" AS m WHERE m."clubId" = "Club"."id" AND m."tipoEstado" = 'miembro')`), 'miembros']
+    ]
+};
+
 // se modifica porque pertenece a Categoria y tiene Galeria
 repository.findAll = async () => {
     try {
         return await Club.findAll({
+            attributes: atributosConConteo,
             include: includeCompleto
         });
     } catch (error) {
@@ -33,6 +41,7 @@ repository.findOne = async (id) => {
     try {
         return await Club.findOne({
             where: { id: id },
+            attributes: atributosConConteo,
             include: includeCompleto
         });
     } catch (error) {
@@ -46,6 +55,7 @@ repository.findBySlug = async (slug) => {
     try {
         return await Club.findOne({
             where: { slug: slug },
+            attributes: atributosConConteo,
             include: includeCompleto
         });
     } catch (error) {
