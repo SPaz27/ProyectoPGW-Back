@@ -13,6 +13,11 @@ const findOne = async (req, resp) => {
   return sendResponse(respuesta, "No se encontró.", 404, resp);
 }
 
+const findByClub = async (req, resp) => {
+  const respuesta = await repository.findByClub(req.params.clubId);
+  return sendResponse(respuesta, "No se encontró.", 404, resp);
+}
+
 const create = async (req, resp) => {
   const payload = req.body;
 
@@ -56,6 +61,6 @@ const sendResponse = (respuesta, menssage, errorCode, resp) => {
     return resp.status(200).json(respuesta);
 }
 
-const controller = { findAll, findOne, create, update, remove }
+const controller = { findAll, findOne, findByClub, create, update, remove }
 
 export default controller;
