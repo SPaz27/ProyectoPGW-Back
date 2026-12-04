@@ -415,6 +415,9 @@ DELETE {{url}}/historial-cambios-club/1
 GET {{url}}/galerias
 
 ###
+GET {{url}}/galerias/club/1
+
+###
 GET {{url}}/galerias/1
 
 ###
