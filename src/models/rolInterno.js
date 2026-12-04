@@ -1,4 +1,4 @@
-// .\src\models\rolInterno.js
+// src/models/rolInterno.js
 import sequelize from "../config/database.js";
 import { DataTypes } from "sequelize";
 

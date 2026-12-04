@@ -1,4 +1,4 @@
-// .\src\models\club.js
+// src/models/club.js
 import sequelize from "../config/database.js";
 import { DataTypes } from "sequelize";
 

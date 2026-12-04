@@ -1,4 +1,4 @@
-// .\src\models\prioridad.js
+// src/models/prioridad.js
 import sequelize from "../config/database.js";
 import { DataTypes } from "sequelize";
 

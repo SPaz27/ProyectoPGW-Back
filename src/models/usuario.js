@@ -1,4 +1,4 @@
-// .\src\models\usuario.js
+// src/models/usuario.js
 import sequelize from "../config/database.js";
 import { DataTypes } from "sequelize";
 
