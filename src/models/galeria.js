@@ -1,4 +1,4 @@
-// .\src\models\galeria.js
+// src/models/galeria.js
 import sequelize from "../config/database.js";
 import { DataTypes } from "sequelize";
 

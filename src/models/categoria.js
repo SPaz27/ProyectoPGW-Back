@@ -1,4 +1,4 @@
-// .\src\models\categoria.js
+// src/models/categoria.js
 import sequelize from "../config/database.js";
 import { DataTypes } from "sequelize";
 

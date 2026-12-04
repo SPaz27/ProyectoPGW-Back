@@ -1,4 +1,4 @@
-// .\src\models\relaciones.js
+// src/models/relaciones.js
 // H1
 import Carrera from './carrera.js';
 import Usuario from './usuario.js';

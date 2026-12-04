@@ -1,4 +1,4 @@
-// .\src\models\actividad.js
+// src/models/actividad.js
 import sequelize from "../config/database.js";
 import { DataTypes } from "sequelize";
 
