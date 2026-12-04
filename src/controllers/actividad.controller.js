@@ -27,7 +27,7 @@ const validar = (payload, esNueva) => {
   return null;
 }
 
-// Opcionales: descripción, portada y si admite no miembros (por defecto sí, como en el front)
+// Opcionales: descripción, portada y si admite no miembros (por defecto false, igual que el modelo)
 const datos = (payload) => ({
   titulo: payload.titulo.trim(),
   descripcion: payload.descripcion?.trim() || '',
@@ -36,7 +36,7 @@ const datos = (payload) => ({
   horaInicio: payload.horaInicio,
   horaFin: payload.horaFin,
   periodo: payload.periodo?.trim() || periodoDe(payload.fecha),
-  abiertaANoMiembros: typeof payload.abiertaANoMiembros === 'boolean' ? payload.abiertaANoMiembros : true,
+  abiertaANoMiembros: typeof payload.abiertaANoMiembros === 'boolean' ? payload.abiertaANoMiembros : false,
   clubId: payload.clubId,
   lugarId: payload.lugarId,
   tipoId: payload.tipoId,
