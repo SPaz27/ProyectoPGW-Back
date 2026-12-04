@@ -1,4 +1,4 @@
-// .\src\repositories\RepositoryInscripcionActividad.js
+// src/repositories/RepositoryInscripcionActividad.js
 // H5
 import { InscripcionActividad, Estudiante, Actividad } from '../models/relaciones.js';
 import RepositoryBase from './RepositoryBase.js';

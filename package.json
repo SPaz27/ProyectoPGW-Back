@@ -1,7 +1,7 @@
 {
-  "name": "my-api",
+  "name": "proyecto-pgw-back",
   "version": "1.0.0",
-  "description": "",
+  "description": "API REST para gestión de clubes universitarios, actividades, membresías, anuncios e inscripciones",
   "license": "ISC",
   "author": "",
   "type": "module",
@@ -10,6 +10,7 @@
     "test": "echo \"Error: no test specified\" && exit 1",
     "start": "node index.js",
     "dev": "nodemon index.js",
+    "sync:force": "node index.js --force",
     "migrate": "node src/data/migrate.js"
   },
   "dependencies": {

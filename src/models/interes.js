@@ -1,4 +1,4 @@
-// .\src\models\interes.js
+// src/models/interes.js
 import sequelize from "../config/database.js";
 import { DataTypes } from "sequelize";
 

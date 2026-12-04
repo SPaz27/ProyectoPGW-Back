@@ -1,4 +1,4 @@
-// .\src\models\comentarioAnuncio.js
+// src/models/comentarioAnuncio.js
 import sequelize from "../config/database.js";
 import { DataTypes } from "sequelize";
 

@@ -1,4 +1,4 @@
-// .\src\repositories\RepositoryTipo.js
+// src/repositories/RepositoryTipo.js
 // H4
 import { Tipo } from '../models/relaciones.js';
 import RepositoryBase from './RepositoryBase.js';

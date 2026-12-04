@@ -1,4 +1,4 @@
-// .\src\models\membresia.js
+// src/models/membresia.js
 import sequelize from "../config/database.js";
 import { DataTypes } from "sequelize";
 

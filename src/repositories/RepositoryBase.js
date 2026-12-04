@@ -1,3 +1,4 @@
+// src/repositories/RepositoryBase.js
 class RepositoryBase {
   constructor(model) {
     this.model = model;
