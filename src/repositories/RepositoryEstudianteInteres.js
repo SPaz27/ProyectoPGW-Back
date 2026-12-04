@@ -41,6 +41,17 @@ repository.findOne = async (estudianteId, interesId) => {
     }
 };
 
+repository.update = async (entity, estudianteId, interesId) => {
+    try {
+        return await EstudianteInteres.update(entity, {
+            where: { estudianteId: estudianteId, interesId: interesId }
+        });
+    } catch (error) {
+        console.log(error);
+        return null;
+    }
+};
+
 repository.remove = async (estudianteId, interesId) => {
     try {
         return await EstudianteInteres.destroy({
