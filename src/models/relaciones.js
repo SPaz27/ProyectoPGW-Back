@@ -57,7 +57,7 @@ TokenRestablecimiento.belongsTo(Usuario, { foreignKey: 'usuarioId' });
 // H2
 // categorias 1 ----> N clubes
 Categoria.hasMany(Club, { foreignKey: 'categoriaId', onDelete: 'CASCADE' });
-Club.belongsTo(Categoria, { foreignKey: 'categoriaId' });
+Club.belongsTo(Categoria, { foreignKey: 'categoriaId', as: 'categoria' });
 
 // clubes 1 ----> N galerias
 Club.hasMany(Galeria, { foreignKey: 'clubId', onDelete: 'CASCADE' });

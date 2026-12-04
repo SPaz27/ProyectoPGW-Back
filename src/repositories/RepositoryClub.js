@@ -8,6 +8,7 @@ const repository = new RepositoryBase(Club);
 const includeCompleto = [
     {
         model: Categoria,
+        as: 'categoria',
         attributes: ['id', 'nombre']
     },
     {
