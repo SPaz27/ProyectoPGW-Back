@@ -1,4 +1,4 @@
-// .\src\repositories\RepositoryActividad.js
+// src/repositories/RepositoryActividad.js
 // H4
 import { Actividad, Club, Lugar, Tipo, Estado } from '../models/relaciones.js';
 import RepositoryBase from './RepositoryBase.js';

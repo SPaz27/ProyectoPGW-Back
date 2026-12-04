@@ -1,4 +1,4 @@
-// .\src\repositories\RepositoryHistorialCambiosClub.js
+// src/repositories/RepositoryHistorialCambiosClub.js
 // H7
 import { HistorialCambiosClub, Club, Usuario } from '../models/relaciones.js';
 import RepositoryBase from './RepositoryBase.js';

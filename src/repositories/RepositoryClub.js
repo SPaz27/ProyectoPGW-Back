@@ -1,4 +1,4 @@
-// .\src\repositories\RepositoryClub.js
+// src/repositories/RepositoryClub.js
 // H2
 import { Club, Categoria, Galeria } from '../models/relaciones.js';
 import RepositoryBase from './RepositoryBase.js';

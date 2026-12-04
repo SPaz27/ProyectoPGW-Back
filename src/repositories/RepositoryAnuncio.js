@@ -1,4 +1,4 @@
-// .\src\repositories\RepositoryAnuncio.js
+// src/repositories/RepositoryAnuncio.js
 // H6
 import { Anuncio, Club, Prioridad, Usuario } from '../models/relaciones.js';
 import RepositoryBase from './RepositoryBase.js';

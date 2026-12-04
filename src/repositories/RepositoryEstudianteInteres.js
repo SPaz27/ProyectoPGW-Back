@@ -1,4 +1,4 @@
-// .\src\repositories\RepositoryEstudianteInteres.js
+// src/repositories/RepositoryEstudianteInteres.js
 // H1
 import { EstudianteInteres, Estudiante, Interes } from '../models/relaciones.js';
 import RepositoryBase from './RepositoryBase.js';

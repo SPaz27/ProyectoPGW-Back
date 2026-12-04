@@ -1,4 +1,4 @@
-// .\src\repositories\RepositoryCategoria.js
+// src/repositories/RepositoryCategoria.js
 // H2
 import { Categoria } from '../models/relaciones.js';
 import RepositoryBase from './RepositoryBase.js';

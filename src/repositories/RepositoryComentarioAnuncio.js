@@ -1,4 +1,4 @@
-// .\src\repositories\RepositoryComentarioAnuncio.js
+// src/repositories/RepositoryComentarioAnuncio.js
 // H6
 import { ComentarioAnuncio, Anuncio, Usuario } from '../models/relaciones.js';
 import RepositoryBase from './RepositoryBase.js';
