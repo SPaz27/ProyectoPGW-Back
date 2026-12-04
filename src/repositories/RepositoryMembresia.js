@@ -1,4 +1,4 @@
-// .\src\repositories\RepositoryMembresia.js
+// src/repositories/RepositoryMembresia.js
 // H3
 import { Membresia, Estudiante, Club, RolInterno } from '../models/relaciones.js';
 import RepositoryBase from './RepositoryBase.js';

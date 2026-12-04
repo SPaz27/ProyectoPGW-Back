@@ -1,4 +1,4 @@
-// .\src\repositories\RepositoryTokenRestablecimiento.js
+// src/repositories/RepositoryTokenRestablecimiento.js
 // H1
 import { TokenRestablecimiento, Usuario } from '../models/relaciones.js';
 import RepositoryBase from './RepositoryBase.js';

@@ -1,4 +1,4 @@
-// .\src\repositories\RepositoryLugar.js
+// src/repositories/RepositoryLugar.js
 // H4
 import { Lugar, Pabellon } from '../models/relaciones.js';
 import RepositoryBase from './RepositoryBase.js';

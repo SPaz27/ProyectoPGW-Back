@@ -1,4 +1,4 @@
-// .\src\models\anuncio.js
+// src/models/anuncio.js
 import sequelize from "../config/database.js";
 import { DataTypes } from "sequelize";
 

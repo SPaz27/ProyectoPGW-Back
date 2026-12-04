@@ -1,4 +1,4 @@
-// .\src\repositories\RepositoryEstudianteInteres.js
+// src/repositories/RepositoryEstudianteInteres.js
 // H1
 import { EstudianteInteres, Estudiante, Interes } from '../models/relaciones.js';
 import RepositoryBase from './RepositoryBase.js';
@@ -34,6 +34,17 @@ repository.findOne = async (estudianteId, interesId) => {
         return await EstudianteInteres.findOne({
             where: { estudianteId: estudianteId, interesId: interesId },
             include: includeCompleto
+        });
+    } catch (error) {
+        console.log(error);
+        return null;
+    }
+};
+
+repository.update = async (entity, estudianteId, interesId) => {
+    try {
+        return await EstudianteInteres.update(entity, {
+            where: { estudianteId: estudianteId, interesId: interesId }
         });
     } catch (error) {
         console.log(error);

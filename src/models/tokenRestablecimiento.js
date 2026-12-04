@@ -1,4 +1,4 @@
-// .\src\models\tokenRestablecimiento.js
+// src/models/tokenRestablecimiento.js
 import sequelize from "../config/database.js";
 import { DataTypes } from "sequelize";
 
