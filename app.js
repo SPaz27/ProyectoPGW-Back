@@ -2,13 +2,10 @@
 import express from 'express';
 import cors from 'cors';
 
-import categoriaRoutes from './src/routes/categoria.routes.js'
-
 const app = express();
 
 app.use(express.json());
 app.use(cors());
-app.use('/api/categorias', categoriaRoutes);
 
 app.get('/', (req, resp) => {
   return resp.status(200).json({ message: 'HEALTHY', code: 200 });
