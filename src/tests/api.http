@@ -13,16 +13,20 @@ GET {{url}}/categorias/1
 POST {{url}}/categorias
 Content-Type: application/json
 
-{ "nombre": "Tecnología" }
+{
+  "nombre": "Voluntariado"
+}
 
 ###
-PUT {{url}}/categorias/1
+PUT {{url}}/categorias/7
 Content-Type: application/json
 
-{ "nombre": "Tecnología e Innovación" }
+{
+  "nombre": "Voluntariado social"
+}
 
 ###
-DELETE {{url}}/categorias/1
+DELETE {{url}}/categorias/7
 
 ###
 GET {{url}}/carreras
@@ -34,16 +38,20 @@ GET {{url}}/carreras/1
 POST {{url}}/carreras
 Content-Type: application/json
 
-{ "nombre": "Ingeniería de Sistemas" }
+{
+  "nombre": "Ingeniería Ambiental"
+}
 
 ###
-PUT {{url}}/carreras/1
+PUT {{url}}/carreras/13
 Content-Type: application/json
 
-{ "nombre": "Ingeniería de Sistemas e Informática" }
+{
+  "nombre": "Ingeniería Ambiental y de Recursos"
+}
 
 ###
-DELETE {{url}}/carreras/1
+DELETE {{url}}/carreras/13
 
 ###
 GET {{url}}/intereses
@@ -55,16 +63,20 @@ GET {{url}}/intereses/1
 POST {{url}}/intereses
 Content-Type: application/json
 
-{ "nombre": "Programación" }
+{
+  "nombre": "Programación"
+}
 
 ###
-PUT {{url}}/intereses/1
+PUT {{url}}/intereses/6
 Content-Type: application/json
 
-{ "nombre": "Desarrollo de software" }
+{
+  "nombre": "Desarrollo de software"
+}
 
 ###
-DELETE {{url}}/intereses/1
+DELETE {{url}}/intereses/6
 
 ###
 GET {{url}}/pabellones
@@ -76,16 +88,20 @@ GET {{url}}/pabellones/1
 POST {{url}}/pabellones
 Content-Type: application/json
 
-{ "nombre": "Pabellón A" }
+{
+  "nombre": "Pabellón Z"
+}
 
 ###
-PUT {{url}}/pabellones/1
+PUT {{url}}/pabellones/8
 Content-Type: application/json
 
-{ "nombre": "Pabellón A - Ingeniería" }
+{
+  "nombre": "Pabellón Z, 3.er piso"
+}
 
 ###
-DELETE {{url}}/pabellones/1
+DELETE {{url}}/pabellones/8
 
 ###
 GET {{url}}/lugares
@@ -97,16 +113,22 @@ GET {{url}}/lugares/1
 POST {{url}}/lugares
 Content-Type: application/json
 
-{ "nombre": "Aula A-101", "pabellonId": 1 }
+{
+  "nombre": "Aula Z-301",
+  "pabellonId": 1
+}
 
 ###
-PUT {{url}}/lugares/1
+PUT {{url}}/lugares/8
 Content-Type: application/json
 
-{ "nombre": "Aula A-102", "pabellonId": 1 }
+{
+  "nombre": "Aula Z-302",
+  "pabellonId": 1
+}
 
 ###
-DELETE {{url}}/lugares/1
+DELETE {{url}}/lugares/8
 
 ###
 GET {{url}}/tipos
@@ -118,16 +140,20 @@ GET {{url}}/tipos/1
 POST {{url}}/tipos
 Content-Type: application/json
 
-{ "nombre": "Taller" }
+{
+  "nombre": "Conversatorio"
+}
 
 ###
-PUT {{url}}/tipos/1
+PUT {{url}}/tipos/8
 Content-Type: application/json
 
-{ "nombre": "Charla" }
+{
+  "nombre": "Mesa redonda"
+}
 
 ###
-DELETE {{url}}/tipos/1
+DELETE {{url}}/tipos/8
 
 ###
 GET {{url}}/estados
@@ -139,16 +165,20 @@ GET {{url}}/estados/1
 POST {{url}}/estados
 Content-Type: application/json
 
-{ "nombre": "Publicada" }
+{
+  "nombre": "Archivada"
+}
 
 ###
-PUT {{url}}/estados/1
+PUT {{url}}/estados/5
 Content-Type: application/json
 
-{ "nombre": "Borrador" }
+{
+  "nombre": "Archivada definitivamente"
+}
 
 ###
-DELETE {{url}}/estados/1
+DELETE {{url}}/estados/5
 
 ###
 GET {{url}}/prioridades
@@ -160,16 +190,20 @@ GET {{url}}/prioridades/1
 POST {{url}}/prioridades
 Content-Type: application/json
 
-{ "nombre": "Alta" }
+{
+  "nombre": "Urgente"
+}
 
 ###
-PUT {{url}}/prioridades/1
+PUT {{url}}/prioridades/4
 Content-Type: application/json
 
-{ "nombre": "Media" }
+{
+  "nombre": "Muy urgente"
+}
 
 ###
-DELETE {{url}}/prioridades/1
+DELETE {{url}}/prioridades/4
 
 ###
 GET {{url}}/roles-internos
@@ -181,16 +215,24 @@ GET {{url}}/roles-internos/1
 POST {{url}}/roles-internos
 Content-Type: application/json
 
-{ "nombreM": "Presidente", "nombreF": "Presidenta", "esUnico": true }
+{
+  "nombreM": "Vocal",
+  "nombreF": "Vocal",
+  "esUnico": false
+}
 
 ###
-PUT {{url}}/roles-internos/1
+PUT {{url}}/roles-internos/6
 Content-Type: application/json
 
-{ "nombreM": "Secretario", "nombreF": "Secretaria", "esUnico": true }
+{
+  "nombreM": "Secretario",
+  "nombreF": "Secretaria",
+  "esUnico": true
+}
 
 ###
-DELETE {{url}}/roles-internos/1
+DELETE {{url}}/roles-internos/6
 
 ###
 GET {{url}}/usuarios
@@ -203,60 +245,91 @@ POST {{url}}/usuarios
 Content-Type: application/json
 
 {
-  "correo": "ana.perez@universidad.edu.pe",
-  "password": "Clave123!",
-  "confirmar": "Clave123!",
-  "nombres": "Ana",
-  "apellidos": "Pérez Gómez",
+  "correo": "nuevo.estudiante@aloe.ulima.edu.pe",
+  "password": "Clave123",
+  "confirmar": "Clave123",
+  "nombres": "Nuevo",
+  "apellidos": "Estudiante Prueba",
   "celular": "987654321",
   "carreraId": 1,
-  "ciclo": 5,
-  "genero": "F",
-  "interesIds": [1]
+  "ciclo": 3,
+  "genero": "M",
+  "interesIds": [
+    1
+  ]
 }
 
 ###
 POST {{url}}/usuarios/login
 Content-Type: application/json
 
-{ "correo": "ana.perez@universidad.edu.pe", "password": "Clave123!" }
-
-###
-PUT {{url}}/usuarios/1
-Content-Type: application/json
-
 {
-  "nombres": "Ana Lucía",
-  "apellidos": "Pérez Gómez",
-  "celular": "912345678",
-  "carreraId": 1,
-  "ciclo": 6,
-  "interesIds": [1]
+  "correo": "nuevo.estudiante@aloe.ulima.edu.pe",
+  "password": "Clave123"
 }
 
 ###
-PUT {{url}}/usuarios/1/password
+PUT {{url}}/usuarios/42/verificar
+
+###
+POST {{url}}/usuarios/login
 Content-Type: application/json
 
-{ "passwordActual": "Clave123!", "passwordNueva": "Nueva456!", "confirmar": "Nueva456!" }
+{
+  "correo": "nuevo.estudiante@aloe.ulima.edu.pe",
+  "password": "Clave123"
+}
 
 ###
-PUT {{url}}/usuarios/1/verificar
-
-###
-PUT {{url}}/usuarios/1/bloquear
+POST {{url}}/usuarios/login
 Content-Type: application/json
 
-{ "motivo": "Uso indebido de la plataforma" }
+{
+  "correo": "luis@aloe.ulima.edu.pe",
+  "password": "123"
+}
 
 ###
-PUT {{url}}/usuarios/1/desbloquear
+PUT {{url}}/usuarios/42
 Content-Type: application/json
 
-{ "motivo": "Revisión completada" }
+{
+  "nombres": "Nuevo",
+  "apellidos": "Estudiante Editado",
+  "celular": "912345678",
+  "carreraId": 1,
+  "ciclo": 4,
+  "interesIds": [
+    1,
+    2
+  ]
+}
 
 ###
-DELETE {{url}}/usuarios/1
+PUT {{url}}/usuarios/42/password
+Content-Type: application/json
+
+{
+  "passwordActual": "Clave123",
+  "passwordNueva": "Nueva456",
+  "confirmar": "Nueva456"
+}
+
+###
+PUT {{url}}/usuarios/42/bloquear
+Content-Type: application/json
+
+{
+  "motivo": "Uso indebido de la plataforma"
+}
+
+###
+PUT {{url}}/usuarios/42/desbloquear
+Content-Type: application/json
+
+{
+  "motivo": "Revisión completada"
+}
 
 ###
 GET {{url}}/estudiantes
@@ -265,19 +338,29 @@ GET {{url}}/estudiantes
 GET {{url}}/estudiantes/1
 
 ###
+PUT {{url}}/estudiantes/42
+Content-Type: application/json
+
+{
+  "carreraId": 2,
+  "ciclo": 5,
+  "genero": "M",
+  "avisoCorreoNuevasActividades": true
+}
+
+###
+DELETE {{url}}/estudiantes/42
+
+###
 POST {{url}}/estudiantes
 Content-Type: application/json
 
-{ "id": 1, "carreraId": 1, "ciclo": 5, "genero": "F" }
-
-###
-PUT {{url}}/estudiantes/1
-Content-Type: application/json
-
-{ "ciclo": 6, "avisoCorreoNuevasActividades": true }
-
-###
-DELETE {{url}}/estudiantes/1
+{
+  "id": 42,
+  "carreraId": 1,
+  "ciclo": 3,
+  "genero": "M"
+}
 
 ###
 GET {{url}}/estudiante-intereses
@@ -286,28 +369,37 @@ GET {{url}}/estudiante-intereses
 GET {{url}}/estudiante-intereses/estudiante/1
 
 ###
-GET {{url}}/estudiante-intereses/1/1
+GET {{url}}/estudiante-intereses/1/3
 
 ###
 POST {{url}}/estudiante-intereses
 Content-Type: application/json
 
-{ "estudianteId": 1, "interesId": 1 }
+{
+  "estudianteId": 42,
+  "interesId": 1
+}
 
 ###
-DELETE {{url}}/estudiante-intereses/1/1
+DELETE {{url}}/estudiante-intereses/42/1
 
 ###
 POST {{url}}/tokens-restablecimiento
 Content-Type: application/json
 
-{ "correo": "ana.perez@universidad.edu.pe" }
+{
+  "correo": "nuevo.estudiante@aloe.ulima.edu.pe"
+}
 
 ###
 POST {{url}}/tokens-restablecimiento/restablecer
 Content-Type: application/json
 
-{ "token": "PEGA_AQUI_EL_TOKEN", "passwordNueva": "Otra789!", "confirmar": "Otra789!" }
+{
+  "token": "PEGA_AQUI_EL_TOKEN",
+  "passwordNueva": "Otra789A",
+  "confirmar": "Otra789A"
+}
 
 ###
 GET {{url}}/tokens-restablecimiento
@@ -325,91 +417,112 @@ GET {{url}}/clubes
 GET {{url}}/clubes/1
 
 ###
-GET {{url}}/clubes/slug/club-de-programacion
+GET {{url}}/clubes/slug/robotica
 
 ###
 POST {{url}}/clubes
 Content-Type: application/json
 
 {
-  "slug": "club-de-programacion",
   "nombre": "Club de Programación",
-  "siglas": "CDP",
-  "estado": "En revisión",
-  "anioFundacion": 2020,
-  "descripcionCorta": "Comunidad de estudiantes apasionados por el código.",
-  "descripcionLarga": "Organizamos talleres, hackatones y proyectos colaborativos.",
-  "mision": "Fomentar el aprendizaje práctico de la programación.",
-  "correo": "cdp@universidad.edu.pe",
-  "instagram": "@clubprogramacion",
-  "lugarHabitual": "Pabellón A, Aula A-101",
-  "modalidadIngreso": "aprobacion",
-  "categoriaId": 1
+  "categoriaId": 3
 }
 
 ###
-PUT {{url}}/clubes/1
+POST {{url}}/clubes
 Content-Type: application/json
 
-{ "descripcionCorta": "Comunidad de programación de la universidad." }
+{
+  "nombre": "Club de Ajedrez",
+  "categoriaId": 5
+}
 
 ###
-PUT {{url}}/clubes/1/configurar
+PUT {{url}}/clubes/6/aprobar
+Content-Type: application/json
+
+{
+  "motivo": "Cumple con los requisitos",
+  "usuarioId": 3
+}
+
+###
+PUT {{url}}/clubes/7/rechazar
+Content-Type: application/json
+
+{
+  "motivo": "Falta información del club",
+  "usuarioId": 3
+}
+
+###
+PUT {{url}}/clubes/6
+Content-Type: application/json
+
+{
+  "nombre": "Club de Programación",
+  "categoriaId": 3,
+  "anioFundacion": 2020,
+  "descripcionCorta": "Comunidad de programación de la universidad.",
+  "mision": "Fomentar el aprendizaje práctico de la programación.",
+  "correo": "programacion@aloe.ulima.edu.pe",
+  "instagram": "@programacion.ulima",
+  "lugarHabitual": "Laboratorio H-210"
+}
+
+###
+PUT {{url}}/clubes/6/configurar
 Content-Type: application/json
 
 {
   "estado": "Activo",
-  "modalidadIngreso": "abierto",
+  "modalidadIngreso": "aprobacion",
   "aceptarNoMiembrosActividades": true,
-  "pedirMensajePresentacion": false,
-  "detalleIngreso": "Ingreso libre para todos los estudiantes.",
-  "usuarioId": 1
+  "pedirMensajePresentacion": true,
+  "detalleIngreso": "Te avisaremos por correo cuando revisemos tu solicitud.",
+  "usuarioId": 3
 }
 
 ###
-PUT {{url}}/clubes/1/aprobar
+PUT {{url}}/clubes/6/suspender
 Content-Type: application/json
 
-{ "usuarioId": 1 }
+{
+  "motivo": "Incumplimiento del reglamento",
+  "usuarioId": 3
+}
 
 ###
-PUT {{url}}/clubes/1/rechazar
+PUT {{url}}/clubes/6/reactivar
 Content-Type: application/json
 
-{ "motivo": "Falta información del club", "usuarioId": 1 }
+{
+  "motivo": "Situación regularizada",
+  "usuarioId": 3
+}
 
 ###
-PUT {{url}}/clubes/1/suspender
-Content-Type: application/json
-
-{ "motivo": "Incumplimiento del reglamento", "usuarioId": 1 }
-
-###
-PUT {{url}}/clubes/1/reactivar
-Content-Type: application/json
-
-{ "usuarioId": 1 }
-
-###
-DELETE {{url}}/clubes/1
+DELETE {{url}}/clubes/7
 
 ###
 GET {{url}}/historial-cambios-club
 
 ###
-GET {{url}}/historial-cambios-club/club/1
-
-###
-GET {{url}}/historial-cambios-club/1
+GET {{url}}/historial-cambios-club/club/6
 
 ###
 POST {{url}}/historial-cambios-club
 Content-Type: application/json
 
-{ "fechaCambio": "2026-12-04T10:00:00", "accion": "edicion", "motivo": "Actualización de datos", "clubId": 1, "usuarioId": 1 }
+{
+  "accion": "edicion",
+  "motivo": "Actualización de datos",
+  "clubId": 6,
+  "usuarioId": 3
+}
 
 ###
-DELETE {{url}}/historial-cambios-club/1
+GET {{url}}/historial-cambios-club/1
 
 ###
 GET {{url}}/galerias
@@ -418,19 +531,24 @@ GET {{url}}/galerias
 GET {{url}}/galerias/club/1
 
 ###
-GET {{url}}/galerias/1
-
-###
 POST {{url}}/galerias
 Content-Type: application/json
 
-{ "imgGaleria": "https://picsum.photos/800/600", "clubId": 1 }
+{
+  "imgGaleria": "https://picsum.photos/800/600",
+  "clubId": 6
+}
+
+###
+GET {{url}}/galerias/1
 
 ###
 PUT {{url}}/galerias/1
 Content-Type: application/json
 
-{ "imgGaleria": "https://picsum.photos/800/601", "clubId": 1 }
+{
+  "imgGaleria": "https://picsum.photos/800/601"
+}
 
 ###
 DELETE {{url}}/galerias/1
@@ -451,28 +569,30 @@ GET {{url}}/membresias/1/1
 POST {{url}}/membresias
 Content-Type: application/json
 
-{ "clubId": 1, "estudianteId": 1, "mensajePresentacion": "Me interesa aprender y aportar al club." }
+{
+  "clubId": 6,
+  "estudianteId": 42,
+  "mensajePresentacion": "Me interesa aprender y aportar al club."
+}
 
 ###
-PUT {{url}}/membresias/club/1/responder
+PUT {{url}}/membresias/club/6/responder
 Content-Type: application/json
 
-{ "estudianteIds": [1], "aprobar": true }
+{
+  "estudianteIds": [
+    42
+  ],
+  "aprobar": true
+}
 
 ###
-PUT {{url}}/membresias/1/1/rol
+PUT {{url}}/membresias/6/42/rol
 Content-Type: application/json
 
-{ "rolInternoId": 1 }
-
-###
-PUT {{url}}/membresias/1/1/retirar
-Content-Type: application/json
-
-{ "motivo": "Ya no dispone de tiempo" }
-
-###
-DELETE {{url}}/membresias/1/1
+{
+  "rolInternoId": 4
+}
 
 ###
 GET {{url}}/actividades
@@ -491,31 +611,35 @@ Content-Type: application/json
   "titulo": "Taller de React",
   "descripcion": "Aprende a crear interfaces con React desde cero.",
   "cupoMaximo": 30,
-  "fecha": "2026-12-15",
+  "fecha": "2027-03-15",
   "horaInicio": "16:00",
   "horaFin": "18:00",
-  "periodo": "2026-2",
+  "periodo": "2027-1",
   "abiertaANoMiembros": true,
-  "clubId": 1,
+  "clubId": 6,
   "lugarId": 1,
   "tipoId": 1,
-  "estadoId": 1
+  "estadoId": 2
 }
 
 ###
-PUT {{url}}/actividades/1
+PUT {{url}}/actividades/8
 Content-Type: application/json
 
-{ "cupoMaximo": 40 }
-
-###
-PUT {{url}}/actividades/1/cancelar
-Content-Type: application/json
-
-{ "motivo": "El ponente no podrá asistir" }
-
-###
-DELETE {{url}}/actividades/1
+{
+  "titulo": "Taller de React",
+  "descripcion": "Aprende a crear interfaces con React desde cero.",
+  "cupoMaximo": 40,
+  "fecha": "2027-03-15",
+  "horaInicio": "16:00",
+  "horaFin": "18:00",
+  "periodo": "2027-1",
+  "abiertaANoMiembros": true,
+  "clubId": 6,
+  "lugarId": 1,
+  "tipoId": 1,
+  "estadoId": 2
+}
 
 ###
 GET {{url}}/inscripciones-actividad
@@ -527,28 +651,33 @@ GET {{url}}/inscripciones-actividad/actividad/1
 GET {{url}}/inscripciones-actividad/estudiante/1
 
 ###
-GET {{url}}/inscripciones-actividad/1/1
+GET {{url}}/inscripciones-actividad/1/8
 
 ###
 POST {{url}}/inscripciones-actividad
 Content-Type: application/json
 
-{ "actividadId": 1, "estudianteId": 1 }
+{
+  "actividadId": 8,
+  "estudianteId": 42
+}
 
 ###
-PUT {{url}}/inscripciones-actividad/1/1/asistencia
+PUT {{url}}/inscripciones-actividad/8/42/asistencia
 Content-Type: application/json
 
-{ "asistio": true }
+{
+  "asistio": true
+}
 
 ###
-PUT {{url}}/inscripciones-actividad/actividad/1/marcar-todos
+PUT {{url}}/inscripciones-actividad/actividad/8/marcar-todos
 
 ###
-PUT {{url}}/inscripciones-actividad/actividad/1/cerrar
+PUT {{url}}/inscripciones-actividad/actividad/8/cerrar
 
 ###
-DELETE {{url}}/inscripciones-actividad/1/1
+DELETE {{url}}/inscripciones-actividad/8/42
 
 ###
 GET {{url}}/anuncios
@@ -565,24 +694,25 @@ Content-Type: application/json
 
 {
   "titulo": "Reunión general",
-  "descripcion": "Este viernes tenemos reunión general en el Aula A-101.",
+  "descripcion": "Este viernes tenemos reunión general en el Laboratorio H-210.",
   "visibilidad": "miembros",
-  "clubId": 1,
+  "clubId": 6,
   "prioridadId": 1,
-  "autorId": 1
+  "autorId": 42
 }
 
 ###
-PUT {{url}}/anuncios/1
+PUT {{url}}/anuncios/10
 Content-Type: application/json
 
-{ "titulo": "Reunión general (cambio de hora)", "descripcion": "Ahora será a las 17:00.", "prioridadId": 1 }
+{
+  "titulo": "Reunión general (cambio de hora)",
+  "descripcion": "Ahora será a las 17:00.",
+  "prioridadId": 1
+}
 
 ###
-PUT {{url}}/anuncios/1/fijar
-
-###
-DELETE {{url}}/anuncios/1
+PUT {{url}}/anuncios/10/fijar
 
 ###
 GET {{url}}/comentarios-anuncio
@@ -597,13 +727,51 @@ GET {{url}}/comentarios-anuncio/1
 POST {{url}}/comentarios-anuncio
 Content-Type: application/json
 
-{ "contenido": "¡Ahí estaré!", "fechaPublicacion": "2026-12-04T12:00:00", "anuncioId": 1, "usuarioId": 1 }
+{
+  "contenido": "¡Ahí estaré!",
+  "anuncioId": 10,
+  "usuarioId": 42
+}
 
 ###
-PUT {{url}}/comentarios-anuncio/1
+PUT {{url}}/comentarios-anuncio/15
 Content-Type: application/json
 
-{ "contenido": "¡Ahí estaré sin falta!" }
+{
+  "contenido": "¡Ahí estaré sin falta!",
+  "usuarioId": 42
+}
 
 ###
-DELETE {{url}}/comentarios-anuncio/1
+DELETE {{url}}/comentarios-anuncio/15
+
+###
+DELETE {{url}}/anuncios/10
+
+###
+PUT {{url}}/actividades/8/cancelar
+Content-Type: application/json
+
+{
+  "motivo": "El ponente no podrá asistir"
+}
+
+###
+DELETE {{url}}/actividades/8
+
+###
+PUT {{url}}/membresias/6/42/retirar
+Content-Type: application/json
+
+{
+  "motivo": "Ya no dispone de tiempo"
+}
+
+###
+DELETE {{url}}/membresias/6/42
+
+###
+DELETE {{url}}/clubes/6
+
+###
+DELETE {{url}}/usuarios/42
