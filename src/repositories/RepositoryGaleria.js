@@ -34,4 +34,16 @@ repository.findOne = async (id) => {
     }
 };
 
+repository.findByClub = async (clubId) => {
+    try {
+        return await Galeria.findAll({
+            where: { clubId: clubId },
+            include: includeCompleto
+        });
+    } catch (error) {
+        console.log(error);
+        return null;
+    }
+};
+
 export default repository;
