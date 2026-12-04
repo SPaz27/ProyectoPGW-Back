@@ -1,6 +1,6 @@
 // src/repositories/RepositoryInscripcionActividad.js
 // H5
-import { InscripcionActividad, Estudiante, Actividad } from '../models/relaciones.js';
+import { InscripcionActividad, Estudiante, Actividad, Usuario } from '../models/relaciones.js';
 import RepositoryBase from './RepositoryBase.js';
 
 const repository = new RepositoryBase(InscripcionActividad);
@@ -8,7 +8,13 @@ const repository = new RepositoryBase(InscripcionActividad);
 const includeCompleto = [
     {
         model: Estudiante,
-        attributes: ['id', 'carreraId', 'ciclo']
+        attributes: ['id', 'carreraId', 'ciclo'],
+        include: [
+            {
+                model: Usuario,
+                attributes: ['id', 'nombres', 'apellidos', 'correo', 'imgFoto']
+            }
+        ]
     },
     {
         model: Actividad,

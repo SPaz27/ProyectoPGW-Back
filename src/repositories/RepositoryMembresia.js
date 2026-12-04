@@ -1,6 +1,6 @@
 // src/repositories/RepositoryMembresia.js
 // H3
-import { Membresia, Estudiante, Club, RolInterno } from '../models/relaciones.js';
+import { Membresia, Estudiante, Club, RolInterno, Usuario, Carrera } from '../models/relaciones.js';
 import RepositoryBase from './RepositoryBase.js';
 
 const repository = new RepositoryBase(Membresia);
@@ -8,7 +8,17 @@ const repository = new RepositoryBase(Membresia);
 const includeCompleto = [
     {
         model: Estudiante,
-        attributes: ['id', 'carreraId', 'ciclo', 'genero']
+        attributes: ['id', 'carreraId', 'ciclo', 'genero'],
+        include: [
+            {
+                model: Usuario,
+                attributes: ['id', 'nombres', 'apellidos', 'correo', 'imgFoto']
+            },
+            {
+                model: Carrera,
+                attributes: ['id', 'nombre']
+            }
+        ]
     },
     {
         model: Club,
